@@ -52,6 +52,21 @@ export function HomePage() {
           </div>
         </div>
       </div>
+      {/* تذييل منصة كودي */}
+      <footer 
+        className="absolute bottom-0 left-0 w-full py-4 text-center text-sm text-white/70 z-20"
+        style={{ backgroundColor: '#1a0533', fontFamily: "'IBM Plex Sans Arabic', sans-serif" }}
+      >
+        تم صناعة هذا الموقع بواسطة{' '}
+        <a 
+          href="https://codiy.io" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="text-white hover:text-purple-300 transition-colors"
+        >
+          كُودي
+        </a>
+      </footer>
     </div>
   )
 }
