@@ -1,138 +1,57 @@
-// Home page of the app.
-// Currently a demo placeholder "please wait" screen.
-// Replace this file with your actual app UI. Do not delete it to use some other file as homepage. Simply replace the entire contents of this file.
-
-import { useEffect, useMemo, useState } from 'react'
-import { Sparkles } from 'lucide-react'
-
 import { ThemeToggle } from '@/components/ThemeToggle'
-import { HAS_TEMPLATE_DEMO, TemplateDemo } from '@/components/TemplateDemo'
-import { Button } from '@/components/ui/button'
-import { Toaster, toast } from '@/components/ui/sonner'
-
-function formatDuration(ms: number): string {
-  const total = Math.max(0, Math.floor(ms / 1000))
-  const m = Math.floor(total / 60)
-  const s = total % 60
-  return `${m}:${s.toString().padStart(2, '0')}`
-}
-
 export function HomePage() {
-  const [coins, setCoins] = useState(0)
-  const [isRunning, setIsRunning] = useState(false)
-  const [startedAt, setStartedAt] = useState<number | null>(null)
-  const [elapsedMs, setElapsedMs] = useState(0)
-
-  useEffect(() => {
-    if (!isRunning || startedAt === null) return
-
-    const t = setInterval(() => {
-      setElapsedMs(Date.now() - startedAt)
-    }, 250)
-
-    return () => clearInterval(t)
-  }, [isRunning, startedAt])
-
-  const formatted = useMemo(() => formatDuration(elapsedMs), [elapsedMs])
-
-  const onPleaseWait = () => {
-    setCoins((c) => c + 1)
-
-    if (!isRunning) {
-      // Resume from the current elapsed time
-      setStartedAt(Date.now() - elapsedMs)
-      setIsRunning(true)
-      toast.success('Building your app…', {
-        description: "Hang tight — we're setting everything up.",
-      })
-      return
-    }
-
-    setIsRunning(false)
-    toast.info('Still working…', {
-      description: 'You can come back in a moment.',
-    })
-  }
-
-  const onReset = () => {
-    setCoins(0)
-    setIsRunning(false)
-    setStartedAt(null)
-    setElapsedMs(0)
-    toast('Reset complete')
-  }
-
-  const onAddCoin = () => {
-    setCoins((c) => c + 1)
-    toast('Coin added')
-  }
-
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-background text-foreground p-4 overflow-hidden relative">
-      <ThemeToggle />
-      <div className="absolute inset-0 bg-gradient-rainbow opacity-10 dark:opacity-20 pointer-events-none" />
-
-      <div className="text-center space-y-8 relative z-10 animate-fade-in w-full">
-        <div className="flex justify-center">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-primary flex items-center justify-center shadow-primary floating">
-            <Sparkles className="w-8 h-8 text-white rotating" />
-          </div>
-        </div>
-
-        <div className="space-y-3">
-          <h1 className="text-5xl md:text-7xl font-display font-bold text-balance leading-tight">
-            Creating your <span className="text-gradient">app</span>
+    <div className="min-h-screen bg-background text-foreground p-6 md:p-12 flex flex-col items-center justify-center relative overflow-hidden">
+      {/* زر تغيير المظهر (ليلي/نهاري) */}
+      <div className="absolute top-6 left-6">
+        <ThemeToggle />
+      </div>
+      {/* خلفية جمالية بسيطة */}
+      <div className="absolute inset-0 bg-gradient-rainbow opacity-5 dark:opacity-10 pointer-events-none" />
+      <div className="max-w-4xl w-full space-y-12 relative z-10 animate-fade-in">
+        {/* قسم الترحيب */}
+        <div className="text-center space-y-4">
+          <h1 className="text-5xl md:text-7xl font-bold text-primary tracking-tight">
+            أهلاً بالعالم 👋
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-xl mx-auto text-pretty">
-            Your application would be ready soon.
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            هذه صفحة اختبار بسيطة للتحقق من عمل روابط الصور المرفوعة على منصة كودي.
           </p>
         </div>
-
-        {HAS_TEMPLATE_DEMO ? (
-          <div className="max-w-5xl mx-auto text-left">
-            <TemplateDemo />
+        {/* قسم عرض الصور */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* الصورة الأولى */}
+          <div className="flex flex-col items-center p-6 bg-card border rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 space-y-4">
+            <div className="w-full h-64 flex items-center justify-center bg-muted/30 rounded-xl overflow-hidden">
+              <img 
+                src="https://codiy.io/api/uploads/img-1774685735273-7qjfhu8je/651193304c59b7174607aea4.png" 
+                alt="الصورة الاختبارية الأولى" 
+                className="max-w-full max-h-full object-contain hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
+            </div>
+            <div className="text-center">
+              <h3 className="font-medium text-lg">الصورة الأولى</h3>
+              <p className="text-sm text-muted-foreground mt-1" dir="ltr">.png</p>
+            </div>
           </div>
-        ) : (
-          <>
-            <div className="flex justify-center gap-4">
-              <Button
-                size="lg"
-                onClick={onPleaseWait}
-                className="btn-gradient px-8 py-4 text-lg font-semibold hover:-translate-y-0.5 transition-all duration-200"
-                aria-live="polite"
-              >
-                Please Wait
-              </Button>
+          {/* الصورة الثانية */}
+          <div className="flex flex-col items-center p-6 bg-card border rounded-2xl shadow-sm hover:shadow-md transition-shadow duration-300 space-y-4">
+            <div className="w-full h-64 flex items-center justify-center bg-muted/30 rounded-xl overflow-hidden">
+              <img 
+                src="https://codiy.io/api/uploads/img-1774685735274-96ufr0xt2/%D8%AA%D8%AD%D9%82%D9%82%D9%8A%D8%A7%D8%AA-%D8%B5%D8%A8%D8%AD%D9%8A-%D9%85%D9%88%D8%B3%D9%89.jpg" 
+                alt="الصورة الاختبارية الثانية" 
+                className="max-w-full max-h-full object-contain hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              />
             </div>
-
-            <div className="flex items-center justify-center gap-6 text-sm text-muted-foreground">
-              <div>
-                Time elapsed:{' '}
-                <span className="font-medium tabular-nums text-foreground">{formatted}</span>
-              </div>
-              <div>
-                Coins:{' '}
-                <span className="font-medium tabular-nums text-foreground">{coins}</span>
-              </div>
+            <div className="text-center">
+              <h3 className="font-medium text-lg">الصورة الثانية</h3>
+              <p className="text-sm text-muted-foreground mt-1" dir="ltr">.jpg</p>
             </div>
-
-            <div className="flex justify-center gap-2">
-              <Button variant="outline" size="sm" onClick={onReset}>
-                Reset
-              </Button>
-              <Button variant="outline" size="sm" onClick={onAddCoin}>
-                Add Coin
-              </Button>
-            </div>
-          </>
-        )}
+          </div>
+        </div>
       </div>
-
-      <footer className="absolute bottom-8 text-center text-muted-foreground/80">
-        <p>Powered by Cloudflare</p>
-      </footer>
-
-      <Toaster richColors closeButton />
     </div>
   )
 }
